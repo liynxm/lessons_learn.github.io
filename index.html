@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>再发防止管理系统 - 确认版 V3.7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .navbar-brand {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+        .nav-links a.active {
+            color: #fff;
+            background: #667eea;
+        }
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-header .btn {
+            color: white;
+            border: 1px solid white;
+            background: transparent;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .card-header .btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .stat-card .label {
+            color: #666;
+            margin-top: 5px;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th {
+            background: #1F4E79;
+            color: white;
+            padding: 10px 8px;
+            text-align: center;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            vertical-align: middle;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group label .required {
+            color: red;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        select.form-control {
+            background: white;
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 768px) {
+            .form-row, .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin: 2px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        .btn-sm {
+            padding: 4px 8px;
+            font-size: 0.8rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .search-bar input,
+        .search-bar select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        .search-bar input {
+            flex: 1;
+            min-width: 200px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-ok {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-ng {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .badge-out {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        .badge-dept {
+            background: #cce5ff;
+            color: #004085;
+        }
+        .badge-stage {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 {
+            margin: 0;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .modal-body {
+            padding: 20px;
+        }
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .alert {
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .alert.show {
+            display: block;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .confirmation-select {
+            padding: 4px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            width: 100%;
+        }
+        .model-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .model-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .model-item .model-name {
+            font-weight: bold;
+        }
+        .model-item .model-count {
+            color: #666;
+            font-size: 0.85rem;
+        }
+        .upload-area {
+            border: 2px dashed #ddd;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        .upload-area input[type="file"] {
+            display: none;
+        }
+        .upload-area label {
+            cursor: pointer;
+            display: block;
+        }
+        .upload-area .upload-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .upload-area .upload-text {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .checkbox-group label:hover {
+            background: #f0f0f0;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+        }
+        .other-product-input {
+            display: none;
+            margin-top: 10px;
+        }
+        .other-product-input.show {
+            display: block;
+        }
+        .stage-selector {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .stage-selector .stage-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .stage-selector .stage-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .stage-selector .stage-option label {
+            cursor: pointer;
+            padding: 8px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .stage-selector .stage-option label:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+        .stage-selector .stage-option input:checked + label {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        .stage-selector .stage-option input {
+            display: none;
+        }
+        .batch-confirm {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .batch-confirm .batch-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .batch-confirm .batch-row select {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .inline-confirm {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+        .inline-confirm select {
+            padding: 3px 6px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 0.78rem;
+            min-width: 70px;
+        }
+        .inline-confirm input {
+            padding: 3px 6px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 0.78rem;
+            width: 120px;
+        }
+        .inline-confirm .btn {
+            padding: 3px 8px;
+            font-size: 0.75rem;
+        }
+        .remark-input {
+            width: 100%;
+            padding: 4px 6px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 0.78rem;
+            min-width: 100px;
+        }
+        .remark-input::placeholder {
+            color: #999;
+            font-size: 0.7rem;
+        }
+        .stage-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .stage-tab {
+            padding: 4px 12px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .stage-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .stage-tab:hover:not(.active) {
+            background: #f0f0f0;
+        }
+        .summary-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        .summary-selector select {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <a href="#" class="navbar-brand" onclick="showPage('dashboard')">
+                🔒 再发防止管理系统 - 确认版 V3.7
+            </a>
+            <div class="nav-links">
+                <a href="#" onclick="showPage('dashboard')" class="active" id="nav-dashboard">📊 首页</a>
+                <a href="#" onclick="showPage('add')" id="nav-add">✏️ 手动录入</a>
+                <a href="#" onclick="showPage('import')" id="nav-import">📥 Excel导入</a>
+                <a href="#" onclick="showPage('search')" id="nav-search">🔍 查询与确认</a>
+                <a href="#" onclick="showPage('models')" id="nav-models">📦 机种管理</a>
+                <a href="#" onclick="showPage('download')" id="nav-download">📄 下载确认结果</a>
+            </div>
+        </nav>
+
+        <div id="alert" class="alert"></div>
+
+        <!-- ===== 首页 ===== -->
+        <div id="page-dashboard" class="page active">
+            <div class="card">
+                <div class="card-header">
+                    📊 系统概览
+                    <span style="font-size: 0.85rem; font-weight: normal;">
+                        总条目: <span id="total-count">0</span> | 总确认记录: <span id="total-confirms">0</span>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <!-- 机种名概览移到上方 -->
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="card-header">🏭 机种名概览</div>
+                        <div class="card-body">
+                            <div class="model-list" id="model-overview">
+                                <p style="color: #999; text-align: center; padding: 20px;">暂无机种名数据，请先通过机种管理添加</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 系统概览：显示各部门条目数 -->
+                    <div class="stats-grid" id="stats-grid">
+                        <!-- 动态生成 -->
+                    </div>
+
+                    <!-- 汇总概况：根据选择机种显示 -->
+                    <div class="card">
+                        <div class="card-header">📈 汇总概况（按机种）</div>
+                        <div class="card-body">
+                            <div class="summary-selector">
+                                <label>选择机种：</label>
+                                <select id="summary-model-select" onchange="updateDashboard()">
+                                    <!-- 问题1修正：删除“全部机种”选项 -->
+                                </select>
+                            </div>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>领域</th>
+                                            <th>NG条目数</th>
+                                            <th>OK条目数</th>
+                                            <th>对象外条目数</th>
+                                            <th>未确认条目数</th>
+                                            <th>阶段路径</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="summary-body">
+                                        <!-- 动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 手动录入页面 ===== -->
+        <div id="page-add" class="page">
+            <div class="card">
+                <div class="card-header">
+                    ✏️ 手动录入再发防止内容
+                    <button class="btn" onclick="resetForm()">🔄 重置</button>
+                </div>
+                <div class="card-body">
+                    <form id="addForm" onsubmit="return addItem(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>部门 <span class="required">*</span></label>
+                                <select class="form-control" id="add-department" required onchange="loadCategories()">
+                                    <option value="">请选择部门</option>
+                                    <option value="硬件">硬件设计</option>
+                                    <option value="结构">结构设计</option>
+                                    <option value="软件">软件设计</option>
+                                    <option value="测试">测试验证</option>
+                                    <option value="工艺">工艺制造</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>问题分类 <span class="required">*</span></label>
+                                <select class="form-control" id="add-category" required>
+                                    <option value="">请先选择部门</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>问题现象/表现 <span class="required">*</span></label>
+                            <textarea class="form-control" id="add-phenomenon" rows="3" required placeholder="请描述问题现象..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>根本原因分析 <span class="required">*</span></label>
+                                <textarea class="form-control" id="add-root-cause" rows="3" required placeholder="请分析根本原因..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>再发防止对策 <span class="required">*</span></label>
+                                <textarea class="form-control" id="add-countermeasure" rows="3" required placeholder="请填写对策..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label>适用产品（可输入多个，用逗号分隔）</label>
+                                <input type="text" class="form-control" id="add-product" placeholder="例如：显示屏, T-BOX, 域控">
+                                <small style="color: #666;">自由输入产品名称，多个产品用逗号分隔</small>
+                            </div>
+                            <div class="form-group">
+                                <label>责任阶段</label>
+                                <div id="add-stages" class="checkbox-group"></div>
+                            </div>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">💾 提交录入</button>
+                            <button type="reset" class="btn btn-warning" onclick="resetForm()">🔄 重置</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Excel导入页面 ===== -->
+        <div id="page-import" class="page">
+            <div class="card">
+                <div class="card-header">
+                    📥 批量导入Excel文件
+                    <button class="btn" onclick="downloadTemplate()">📄 下载模板</button>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info" style="display: block;">
+                        💡 支持导入Excel格式文件（.xlsx / .xls），表头应为：<strong>序号,部门,问题分类,问题现象,根本原因,对策,适用产品,责任阶段</strong><br>
+                        💡 导入后所有机种将自动关联到所有条目
+                    </div>
+
+                    <div class="upload-area" id="upload-area">
+                        <label for="excel-file">
+                            <div class="upload-icon">📁</div>
+                            <div class="upload-text">点击选择Excel文件或拖拽文件到此处</div>
+                            <small style="color: #999;">支持 .xlsx / .xls 格式文件</small>
+                        </label>
+                        <input type="file" id="excel-file" accept=".xlsx,.xls" onchange="handleExcelImport(event)">
+                    </div>
+
+                    <div id="import-preview" style="display: none;">
+                        <h4 style="margin-bottom: 15px;">导入预览（共 <span id="import-count">0</span> 条）</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>部门</th>
+                                        <th>问题分类</th>
+                                        <th>问题现象</th>
+                                        <th>根本原因</th>
+                                        <th>对策</th>
+                                        <th>适用产品</th>
+                                        <th>责任阶段</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="import-preview-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-success" onclick="confirmImport()">✅ 确认导入 (共 <span id="import-count-btn">0</span> 条)</button>
+                            <button class="btn btn-warning" onclick="cancelImport()">❌ 取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 查询与确认页面 ===== -->
+        <div id="page-search" class="page">
+            <div class="card">
+                <div class="card-header">🔍 查询与确认</div>
+                <div class="card-body">
+                    <div class="search-bar">
+                        <div class="form-group" style="margin-bottom: 0; min-width: 150px;">
+                            <label style="font-size: 0.8rem; margin-bottom: 2px;">选择机种</label>
+                            <select class="form-control" id="search-model" onchange="updateDepartmentByModel()">
+                                <option value="">请选择机种</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; min-width: 150px;">
+                            <label style="font-size: 0.8rem; margin-bottom: 2px;">选择部门</label>
+                            <select class="form-control" id="search-department" style="max-width: 150px;">
+                                <option value="">全部部门</option>
+                                <option value="硬件">硬件设计</option>
+                                <option value="结构">结构设计</option>
+                                <option value="软件">软件设计</option>
+                                <option value="测试">测试验证</option>
+                                <option value="工艺">工艺制造</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                            <label style="font-size: 0.8rem; margin-bottom: 2px;">关键词</label>
+                            <input type="text" id="search-keyword" placeholder="输入关键词搜索..." style="width: 100%;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; align-self: flex-end;">
+                            <button class="btn btn-primary" onclick="searchItems()" style="margin-top: 18px;">🔍 查询</button>
+                            <button class="btn btn-warning" onclick="resetSearch()" style="margin-top: 18px;">🔄 重置</button>
+                        </div>
+                    </div>
+
+                    <!-- 阶段选择标签 -->
+                    <div class="stage-tabs" id="stage-tabs">
+                        <span class="stage-tab active" data-stage="DR1" onclick="switchStage('DR1')">DR1</span>
+                        <span class="stage-tab" data-stage="DR2" onclick="switchStage('DR2')">DR2</span>
+                        <span class="stage-tab" data-stage="DR3" onclick="switchStage('DR3')">DR3</span>
+                        <span class="stage-tab" data-stage="DR4" onclick="switchStage('DR4')">DR4</span>
+                        <span class="stage-tab" data-stage="DR5" onclick="switchStage('DR5')">DR5</span>
+                    </div>
+
+                    <!-- 批量确认操作 -->
+                    <div class="batch-confirm" id="batch-confirm" style="display: none;">
+                        <div class="batch-row">
+                            <span style="font-weight: bold;">批量确认操作：</span>
+                            <span id="selected-count">已选中 0 条</span>
+                            <span style="color: #666; font-size: 0.85rem;">选择确认目标和结果：</span>
+                            <select id="batch-confirm-type">
+                                <option value="">请选择确认类型</option>
+                                <option value="dev">研发确认</option>
+                                <option value="process">工艺确认</option>
+                                <option value="quality">质量确认</option>
+                            </select>
+                            <select id="batch-confirm-result">
+                                <option value="">请选择确认结果</option>
+                                <option value="OK">OK</option>
+                                <option value="NG">NG</option>
+                                <option value="对象外">对象外</option>
+                            </select>
+                            <button class="btn btn-success btn-sm" onclick="batchConfirm()">✅ 批量确认</button>
+                            <button class="btn btn-warning btn-sm" onclick="clearSelection()">🗑️ 清除选择</button>
+                        </div>
+                        <div class="form-group" style="margin-top: 10px; margin-bottom: 0;">
+                            <label style="font-size: 0.8rem;">批量确认说明（即使是选择对象外或OK也需要记入原因）</label>
+                            <input type="text" class="form-control" id="batch-confirm-remark" placeholder="请输入确认说明或原因...">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;">
+                                        <input type="checkbox" id="select-all" onchange="toggleSelectAll()">
+                                    </th>
+                                    <th>序号</th>
+                                    <th>部门</th>
+                                    <th>分类</th>
+                                    <th>问题现象</th>
+                                    <th>根本原因</th>
+                                    <th>对策</th>
+                                    <th>产品</th>
+                                    <th>责任阶段</th>
+                                    <th>当前阶段</th>
+                                    <th>检查确认对策或原因说明</th>
+                                    <th>研发确认</th>
+                                    <th>工艺确认</th>
+                                    <th>质量确认</th>
+                                    <th>综合判定</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="search-results">
+                                <tr>
+                                    <td colspan="16" style="text-align: center; color: #999; padding: 40px;">
+                                        📭 暂无数据，请先通过手动录入或Excel导入添加数据
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 机种管理页面 ===== -->
+        <div id="page-models" class="page">
+            <div class="card">
+                <div class="card-header">
+                    📦 机种名管理
+                    <button class="btn" onclick="showAddModelModal()">➕ 新增机种</button>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info" style="display: block;">
+                        💡 管理所有机种名。导入数据后，所有机种将自动关联到所有条目。
+                    </div>
+
+                    <div class="model-list" id="model-list">
+                        <p style="color: #999; text-align: center; padding: 20px;">暂无机种名数据，请点击"新增机种"按钮添加</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 下载确认结果页面 ===== -->
+        <div id="page-download" class="page">
+            <div class="card">
+                <div class="card-header">📄 下载确认结果</div>
+                <div class="card-body">
+                    <div class="alert alert-info" style="display: block;">
+                        💡 选择机种和部门，系统将生成包含所有条目内容、各条目各阶段确认结果及各阶段汇总概况的Excel文件
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>选择机种</label>
+                            <select class="form-control" id="download-model">
+                                <option value="">全部机种</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>选择部门</label>
+                            <div id="download-departments" class="checkbox-group"></div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="downloadExcel()">📥 下载确认结果</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <small>© 2026 再发防止确认管理系统 确认版 V3.7</small>
+        </footer>
+    </div>
+
+    <!-- ===== 新增机种模态框 ===== -->
+    <div class="modal-overlay" id="addModelModal">
+        <div class="modal" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>➕ 新增机种名</h3>
+                <button class="modal-close" onclick="closeModal('addModelModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addModelForm" onsubmit="return false;">
+                    <div class="form-group">
+                        <label>机种名 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="new-model-name" required placeholder="请输入机种名称">
+                    </div>
+                    <div class="form-group">
+                        <label>备注</label>
+                        <textarea class="form-control" id="new-model-remark" rows="2" placeholder="可选备注信息"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" onclick="closeModal('addModelModal')">取消</button>
+                <button class="btn btn-primary" onclick="saveModel()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 编辑条目模态框 ===== -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3>✏️ 编辑条目</h3>
+                <button class="modal-close" onclick="closeModal('editModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" onsubmit="return false;">
+                    <input type="hidden" id="edit-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>部门 <span class="required">*</span></label>
+                            <select class="form-control" id="edit-department" required onchange="editLoadCategories()">
+                                <option value="">请选择部门</option>
+                                <option value="硬件">硬件设计</option>
+                                <option value="结构">结构设计</option>
+                                <option value="软件">软件设计</option>
+                                <option value="测试">测试验证</option>
+                                <option value="工艺">工艺制造</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>问题分类 <span class="required">*</span></label>
+                            <select class="form-control" id="edit-category" required>
+                                <option value="">请先选择部门</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>问题现象/表现 <span class="required">*</span></label>
+                        <textarea class="form-control" id="edit-phenomenon" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>根本原因分析 <span class="required">*</span></label>
+                            <textarea class="form-control" id="edit-root-cause" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>再发防止对策 <span class="required">*</span></label>
+                            <textarea class="form-control" id="edit-countermeasure" rows="3" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label>适用产品</label>
+                            <input type="text" class="form-control" id="edit-product">
+                        </div>
+                        <div class="form-group">
+                            <label>责任阶段</label>
+                            <input type="text" class="form-control" id="edit-stages">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" onclick="closeModal('editModal')">取消</button>
+                <button class="btn btn-primary" onclick="saveEdit()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入SheetJS库用于Excel解析 -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+
+    <script>
+        // ===== 数据存储 =====
+        let items = [];
+        let models = [];
+        let nextId = 1;
+        let nextModelId = 1;
+        let importData = [];
+        let selectedItems = [];
+        let currentStage = 'DR1'; // 当前选中的阶段
+
+        // 配置选项
+        const config = {
+            stages: ['DR1', 'DR2', 'DR3', 'DR4', 'DR5'],
+            defaultProducts: ['全产品', '显示屏', 'T-BOX', '记录仪', '域控', '摄像头', '网关', 'ERA/Ecall', '雷达', '车身控制器', 'DMS', '车灯控制器'],
+            categories: {
+                '硬件': ['电源设计', '时钟/晶振', '接口保护', '存储电路', '射频电路', 'DDR电路', '热设计', '信号完整性', 'EMC设计', '其他'],
+                '结构': ['螺丝柱设计', '密封圈设计', '卡扣设计', 'LCD/屏固定', 'PCB固定', '连接器选型', '散热结构', '钣金结构', '线束布局', '其他'],
+                '软件': ['看门狗设计', 'CAN通信', '存储管理', 'OTA升级', 'RTOS任务设计', '电源管理', '功能安全', '诊断功能', '其他'],
+                '测试': ['ICT测试', '功能测试', '环境测试', '机械测试', 'EMC测试', '可靠性测试', '其他'],
+                '工艺': ['SMT贴片', 'DIP/波峰焊', '装配工艺', '三防涂覆', '包装工艺', 'ESD管控', '夹具/治具', '其他']
+            }
+        };
+
+        // ===== 初始化 =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initCheckboxes();
+            updateDashboard();
+            updateSearchModelSelect();
+        });
+
+        // ===== 初始化机种关联所有条目 =====
+        function initModelConfirmations(item) {
+            if (!item.modelConfirmations) item.modelConfirmations = {};
+            models.forEach(model => {
+                if (!item.modelConfirmations[model.name]) {
+                    item.modelConfirmations[model.name] = {};
+                }
+            });
+        }
+
+        // ===== 初始化复选框 =====
+        function initCheckboxes() {
+            // 添加页面阶段复选框
+            const stagesContainer = document.getElementById('add-stages');
+            stagesContainer.innerHTML = '';
+            config.stages.forEach(stage => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="checkbox" name="stage" value="${stage}"> ${stage}`;
+                stagesContainer.appendChild(label);
+            });
+
+            // 下载页面部门复选框
+            const downloadContainer = document.getElementById('download-departments');
+            downloadContainer.innerHTML = '';
+            const deptNames = ['硬件', '结构', '软件', '测试', '工艺'];
+            deptNames.forEach(dept => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="checkbox" name="download-dept" value="${dept}"> ${dept}设计`;
+                downloadContainer.appendChild(label);
+            });
+
+            // 下载页面机种下拉框
+            updateDownloadModelSelect();
+            // 查询页面机种下拉框
+            updateSearchModelSelect();
+            // 汇总概况机种下拉框（问题1：删除“全部机种”选项）
+            updateSummaryModelSelect();
+        }
+
+        // ===== 更新机种下拉框 =====
+        function updateDownloadModelSelect() {
+            const select = document.getElementById('download-model');
+            if (!select) return;
+            select.innerHTML = '<option value="">全部机种</option>';
+            models.forEach(model => {
+                const option = document.createElement('option');
+                option.value = model.name;
+                option.textContent = model.name;
+                select.appendChild(option);
+            });
+        }
+
+        function updateSearchModelSelect() {
+            const select = document.getElementById('search-model');
+            if (!select) return;
+            select.innerHTML = '<option value="">请选择机种</option>';
+            models.forEach(model => {
+                const option = document.createElement('option');
+                option.value = model.name;
+                option.textContent = model.name;
+                select.appendChild(option);
+            });
+        }
+
+        // 问题1修正：删除“全部机种”选项，只显示已有的机种
+        function updateSummaryModelSelect() {
+            const select = document.getElementById('summary-model-select');
+            if (!select) return;
+            select.innerHTML = ''; // 清空所有选项，包括“全部机种”
+            models.forEach(model => {
+                const option = document.createElement('option');
+                option.value = model.name;
+                option.textContent = model.name;
+                select.appendChild(option);
+            });
+            // 如果有机种，默认选中第一个
+            if (models.length > 0) {
+                select.value = models[0].name;
+            }
+        }
+
+        // ===== 根据机种更新部门 =====
+        function updateDepartmentByModel() {
+            const modelName = document.getElementById('search-model').value;
+            if (modelName) {
+                const depts = new Set(items.map(item => item.department));
+                const deptSelect = document.getElementById('search-department');
+                deptSelect.innerHTML = '<option value="">全部部门</option>';
+                depts.forEach(dept => {
+                    const option = document.createElement('option');
+                    option.value = dept;
+                    option.textContent = dept + '设计';
+                    deptSelect.appendChild(option);
+                });
+            }
+            searchItems();
+        }
+
+        // ===== 阶段切换 =====
+        function switchStage(stage) {
+            currentStage = stage;
+            document.querySelectorAll('.stage-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.stage === stage) tab.classList.add('active');
+            });
+            searchItems();
+        }
+
+        // ===== 页面切换 =====
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            const page = document.getElementById(`page-${pageName}`);
+            if (page) page.classList.add('active');
+
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            const navLink = document.getElementById(`nav-${pageName}`);
+            if (navLink) navLink.classList.add('active');
+
+            if (pageName === 'dashboard') updateDashboard();
+            else if (pageName === 'search') {
+                searchItems();
+                updateBatchConfirmVisibility();
+            }
+            else if (pageName === 'models') renderModels();
+            else if (pageName === 'download') {
+                updateDownloadModelSelect();
+                updateSearchModelSelect();
+            }
+        }
+
+        // ===== 加载问题分类 =====
+        function loadCategories() {
+            const department = document.getElementById('add-department').value;
+            const categorySelect = document.getElementById('add-category');
+            categorySelect.innerHTML = '<option value="">请选择分类</option>';
+
+            if (department && config.categories[department]) {
+                config.categories[department].forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat;
+                    categorySelect.appendChild(option);
+                });
+            }
+        }
+
+        function editLoadCategories() {
+            const department = document.getElementById('edit-department').value;
+            const categorySelect = document.getElementById('edit-category');
+            categorySelect.innerHTML = '<option value="">请选择分类</option>';
+
+            if (department && config.categories[department]) {
+                config.categories[department].forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat;
+                    categorySelect.appendChild(option);
+                });
+            }
+        }
+
+        // ===== 添加条目 =====
+        function addItem(event) {
+            event.preventDefault();
+
+            const department = document.getElementById('add-department').value;
+            const category = document.getElementById('add-category').value;
+            const phenomenon = document.getElementById('add-phenomenon').value;
+            const rootCause = document.getElementById('add-root-cause').value;
+            const countermeasure = document.getElementById('add-countermeasure').value;
+            const product = document.getElementById('add-product').value.trim();
+
+            if (!department || !category) {
+                showAlert('请选择部门和问题分类！', 'danger');
+                return false;
+            }
+
+            // 获取选中阶段
+            const selectedStages = [];
+            document.querySelectorAll('#add-stages input[type="checkbox"]:checked').forEach(cb => {
+                selectedStages.push(cb.value);
+            });
+
+            const newItem = {
+                id: nextId++,
+                department: department,
+                category: category,
+                phenomenon: phenomenon,
+                rootCause: rootCause,
+                countermeasure: countermeasure,
+                product: product || '全产品',
+                stages: selectedStages.length > 0 ? selectedStages.join(',') : 'DR1',
+                modelConfirmations: {}
+            };
+
+            // 初始化所有机种关联
+            initModelConfirmations(newItem);
+
+            items.push(newItem);
+            showAlert('再发防止内容录入成功！', 'success');
+            resetForm();
+            updateDashboard();
+            return false;
+        }
+
+        // ===== 重置表单 =====
+        function resetForm() {
+            document.getElementById('addForm').reset();
+            document.getElementById('add-category').innerHTML = '<option value="">请先选择部门</option>';
+        }
+
+        // ===== Excel导入 =====
+        function handleExcelImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+
+                    if (jsonData.length < 2) {
+                        showAlert('Excel文件格式错误，至少需要表头和数据行', 'danger');
+                        return;
+                    }
+
+                    importData = [];
+                    for (let i = 1; i < jsonData.length; i++) {
+                        const row = jsonData[i];
+                        if (row.length >= 4 && row[1] && row[1].toString().trim()) {
+                            const item = {
+                                department: (row[1] || row[0] || '').toString().trim(),
+                                category: (row[2] || row[1] || '').toString().trim(),
+                                phenomenon: (row[3] || row[2] || '').toString().trim(),
+                                rootCause: (row[4] || row[3] || '').toString().trim(),
+                                countermeasure: (row[5] || row[4] || '').toString().trim(),
+                                product: (row[6] || row[5] || '').toString().trim(),
+                                stages: (row[7] || row[6] || '').toString().trim()
+                            };
+                            importData.push(item);
+                        }
+                    }
+
+                    if (importData.length === 0) {
+                        showAlert('未能解析到有效数据，请检查Excel格式', 'danger');
+                        return;
+                    }
+
+                    const preview = document.getElementById('import-preview');
+                    preview.style.display = 'block';
+
+                    document.getElementById('import-count').textContent = importData.length;
+                    document.getElementById('import-count-btn').textContent = importData.length;
+
+                    const tbody = document.getElementById('import-preview-body');
+                    tbody.innerHTML = '';
+
+                    importData.forEach((item, index) => {
+                        const row = tbody.insertRow();
+                        const phenomenon = item.phenomenon ? item.phenomenon.substring(0, 50) : '';
+                        const rootCause = item.rootCause ? item.rootCause.substring(0, 50) : '';
+                        const countermeasure = item.countermeasure ? item.countermeasure.substring(0, 50) : '';
+
+                        row.innerHTML = `
+                            <td>${index + 1}</td>
+                            <td>${item.department}</td>
+                            <td>${item.category}</td>
+                            <td>${phenomenon}${item.phenomenon && item.phenomenon.length > 50 ? '...' : ''}</td>
+                            <td>${rootCause}${item.rootCause && item.rootCause.length > 50 ? '...' : ''}</td>
+                            <td>${countermeasure}${item.countermeasure && item.countermeasure.length > 50 ? '...' : ''}</td>
+                            <td>${item.product}</td>
+                            <td>${item.stages}</td>
+                        `;
+                    });
+
+                    showAlert(`成功解析 ${importData.length} 条数据，请确认后导入`, 'success');
+
+                } catch (error) {
+                    console.error('Excel parse error:', error);
+                    showAlert('Excel解析失败：' + error.message, 'danger');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function confirmImport() {
+            if (importData.length === 0) {
+                showAlert('没有可导入的数据', 'danger');
+                return;
+            }
+
+            let count = 0;
+            importData.forEach(data => {
+                const newItem = {
+                    id: nextId++,
+                    department: data.department || '',
+                    category: data.category || '',
+                    phenomenon: data.phenomenon || '',
+                    rootCause: data.rootCause || '',
+                    countermeasure: data.countermeasure || '',
+                    product: data.product || '全产品',
+                    stages: data.stages || 'DR1',
+                    modelConfirmations: {}
+                };
+                initModelConfirmations(newItem);
+                items.push(newItem);
+                count++;
+            });
+
+            document.getElementById('import-preview').style.display = 'none';
+            document.getElementById('excel-file').value = '';
+            importData = [];
+
+            showAlert(`成功导入 ${count} 条数据！`, 'success');
+            updateDashboard();
+        }
+
+        function cancelImport() {
+            document.getElementById('import-preview').style.display = 'none';
+            document.getElementById('excel-file').value = '';
+            importData = [];
+            showAlert('已取消导入', 'info');
+        }
+
+        // ===== 下载Excel模板 =====
+        function downloadTemplate() {
+            const wb = XLSX.utils.book_new();
+            const wsData = [
+                ['序号', '部门', '问题分类', '问题现象', '根本原因', '对策', '适用产品', '责任阶段'],
+                [1, '硬件', '电源设计', '电源纹波过大导致系统重启', 'DC-DC转换器输出电容容量不足', '增加输出电容容量至100μF', '全产品', 'DR1,DR2,DR3'],
+                [2, '软件', '看门狗设计', '系统死机后无法自动恢复', '独立看门狗未被正确配置', '启用独立看门狗超时时间设置为1s', 'T-BOX', 'DR2,DR3']
+            ];
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+            XLSX.utils.book_append_sheet(wb, ws, '再发防止内容');
+            XLSX.writeFile(wb, '再发防止内容导入模板.xlsx');
+        }
+
+        // ===== 搜索条目 =====
+        function searchItems() {
+            const modelName = document.getElementById('search-model').value;
+            const department = document.getElementById('search-department').value;
+            const keyword = document.getElementById('search-keyword').value.toLowerCase();
+
+            let results = [...items];
+
+            if (department) results = results.filter(item => item.department === department);
+
+            if (keyword) {
+                results = results.filter(item => 
+                    (item.phenomenon && item.phenomenon.toLowerCase().includes(keyword)) ||
+                    (item.rootCause && item.rootCause.toLowerCase().includes(keyword)) ||
+                    (item.countermeasure && item.countermeasure.toLowerCase().includes(keyword)) ||
+                    (item.category && item.category.toLowerCase().includes(keyword)) ||
+                    (item.product && item.product.toLowerCase().includes(keyword))
+                );
+            }
+
+            renderSearchResults(results, modelName);
+        }
+
+        function resetSearch() {
+            document.getElementById('search-model').value = '';
+            document.getElementById('search-department').value = '';
+            const deptSelect = document.getElementById('search-department');
+            deptSelect.innerHTML = '<option value="">全部部门</option>';
+            const deptNames = ['硬件', '结构', '软件', '测试', '工艺'];
+            deptNames.forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept;
+                option.textContent = dept + '设计';
+                deptSelect.appendChild(option);
+            });
+
+            document.getElementById('search-keyword').value = '';
+            selectedItems = [];
+            searchItems();
+        }
+
+        function getItemStages(item) {
+            if (!item.stages) return ['DR1'];
+            return item.stages.split(',').map(s => s.trim()).filter(s => s.length > 0);
+        }
+
+        function renderSearchResults(results, modelName) {
+            const tbody = document.getElementById('search-results');
+
+            if (results.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="16" style="text-align: center; color: #999; padding: 40px;">📭 暂无数据，请先通过手动录入或Excel导入添加数据</td></tr>`;
+                updateBatchConfirmVisibility();
+                return;
+            }
+
+            tbody.innerHTML = '';
+            results.forEach((item, index) => {
+                const row = document.createElement('tr');
+
+                const itemStages = getItemStages(item);
+                const stage = itemStages.includes(currentStage) ? currentStage : itemStages[0] || 'DR1';
+
+                // 如果指定了机种，获取该机种的确认状态
+                const stageConfirm = modelName ? 
+                    getModelStageConfirmation(item, modelName, stage) : 
+                    getStageConfirmationSummary(item, stage);
+
+                // 问题2修正：在“检查确认对策或原因说明”输入框后增加一个保存按钮
+                row.innerHTML = `
+                    <td>
+                        <input type="checkbox" class="item-select" data-id="${item.id}" 
+                               ${selectedItems.includes(item.id) ? 'checked' : ''}
+                               onchange="toggleItemSelect(${item.id})">
+                    </td>
+                    <td>${index + 1}</td>
+                    <td><span class="badge badge-dept">${item.department}</span></td>
+                    <td>${item.category}</td>
+                    <td style="max-width: 150px;">${item.phenomenon || ''}</td>
+                    <td style="max-width: 150px;">${item.rootCause || ''}</td>
+                    <td style="max-width: 150px;">${item.countermeasure || ''}</td>
+                    <td>${item.product || ''}</td>
+                    <td>${item.stages || ''}</td>
+                    <td>
+                        <span class="badge badge-stage">${stage}</span>
+                        ${itemStages.length > 1 ? `<small style="color: #666; display: block;">共${itemStages.length}个阶段</small>` : ''}
+                    </td>
+                    <td>
+                        <div class="inline-confirm">
+                            <input type="text" class="remark-input" id="remark-${item.id}" 
+                                   placeholder="记入原因"
+                                   value="${getRemarkValue(item, stage, modelName)}">
+                            <button class="btn btn-success btn-sm" onclick="saveRemark(${item.id}, '${modelName}')">保存</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="inline-confirm">
+                            <select id="dev-${item.id}" onchange="saveInlineConfirm(${item.id}, 'dev', '${modelName}')">
+                                <option value="">选择</option>
+                                <option value="OK" ${stageConfirm.dev === 'OK' ? 'selected' : ''}>OK</option>
+                                <option value="NG" ${stageConfirm.dev === 'NG' ? 'selected' : ''}>NG</option>
+                                <option value="对象外" ${stageConfirm.dev === '对象外' ? 'selected' : ''}>对象外</option>
+                            </select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="inline-confirm">
+                            <select id="process-${item.id}" onchange="saveInlineConfirm(${item.id}, 'process', '${modelName}')">
+                                <option value="">选择</option>
+                                <option value="OK" ${stageConfirm.process === 'OK' ? 'selected' : ''}>OK</option>
+                                <option value="NG" ${stageConfirm.process === 'NG' ? 'selected' : ''}>NG</option>
+                                <option value="对象外" ${stageConfirm.process === '对象外' ? 'selected' : ''}>对象外</option>
+                            </select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="inline-confirm">
+                            <select id="quality-${item.id}" onchange="saveInlineConfirm(${item.id}, 'quality', '${modelName}')">
+                                <option value="">选择</option>
+                                <option value="OK" ${stageConfirm.quality === 'OK' ? 'selected' : ''}>OK</option>
+                                <option value="NG" ${stageConfirm.quality === 'NG' ? 'selected' : ''}>NG</option>
+                                <option value="对象外" ${stageConfirm.quality === '对象外' ? 'selected' : ''}>对象外</option>
+                            </select>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge ${getOverallJudgment(stageConfirm) === 'OK' ? 'badge-ok' : getOverallJudgment(stageConfirm) === 'NG' ? 'badge-ng' : 'badge-out'}">
+                            ${getOverallJudgment(stageConfirm)}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" onclick="openEditModal(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteItem(${item.id})">删除</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updateBatchConfirmVisibility();
+        }
+
+        // ===== 问题2新增：保存备注的独立函数 =====
+        function saveRemark(id, modelName) {
+            const remarkInput = document.getElementById(`remark-${id}`);
+            const remark = remarkInput.value.trim();
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            const itemStages = getItemStages(item);
+            const stage = itemStages.includes(currentStage) ? currentStage : itemStages[0] || 'DR1';
+
+            if (!item.modelConfirmations) item.modelConfirmations = {};
+
+            if (modelName) {
+                // 只保存到指定机种
+                if (!item.modelConfirmations[modelName]) item.modelConfirmations[modelName] = {};
+                if (!item.modelConfirmations[modelName][stage]) item.modelConfirmations[modelName][stage] = {};
+                item.modelConfirmations[modelName][stage].remark = remark;
+            } else {
+                // 保存到所有机种
+                models.forEach(model => {
+                    if (!item.modelConfirmations[model.name]) item.modelConfirmations[model.name] = {};
+                    if (!item.modelConfirmations[model.name][stage]) item.modelConfirmations[model.name][stage] = {};
+                    item.modelConfirmations[model.name][stage].remark = remark;
+                });
+            }
+
+            showAlert('原因说明已保存！', 'success');
+            updateDashboard();
+        }
+
+        // ===== 获取特定机种的确认状态 =====
+        function getModelStageConfirmation(item, modelName, stage) {
+            const result = { dev: '', process: '', quality: '', remark: '' };
+            const modelConfs = item.modelConfirmations || {};
+            const modelConf = modelConfs[modelName] || {};
+            const stageConf = modelConf[stage] || {};
+            result.dev = stageConf.dev || '';
+            result.process = stageConf.process || '';
+            result.quality = stageConf.quality || '';
+            result.remark = stageConf.remark || '';
+            return result;
+        }
+
+        // ===== 获取备注值 =====
+        function getRemarkValue(item, stage, modelName) {
+            const modelConfs = item.modelConfirmations || {};
+            if (modelName) {
+                const modelConf = modelConfs[modelName] || {};
+                const stageConf = modelConf[stage] || {};
+                return stageConf.remark || '';
+            }
+            let remark = '';
+            Object.values(modelConfs).forEach(modelConf => {
+                const stageConf = modelConf[stage] || {};
+                if (stageConf.remark) remark = stageConf.remark;
+            });
+            return remark;
+        }
+
+        // ===== 获取某个条目某个阶段的确认状态汇总 =====
+        function getStageConfirmationSummary(item, stage) {
+            const result = { dev: '', process: '', quality: '', remark: '' };
+            const modelConfs = item.modelConfirmations || {};
+
+            const devResults = new Set();
+            const processResults = new Set();
+            const qualityResults = new Set();
+            let remarks = [];
+
+            Object.values(modelConfs).forEach(modelConf => {
+                const stageConf = modelConf[stage] || {};
+                if (stageConf.dev) devResults.add(stageConf.dev);
+                if (stageConf.process) processResults.add(stageConf.process);
+                if (stageConf.quality) qualityResults.add(stageConf.quality);
+                if (stageConf.remark) remarks.push(stageConf.remark);
+            });
+
+            if (devResults.has('NG')) result.dev = 'NG';
+            else if (devResults.has('OK')) result.dev = 'OK';
+            else if (devResults.has('对象外')) result.dev = '对象外';
+
+            if (processResults.has('NG')) result.process = 'NG';
+            else if (processResults.has('OK')) result.process = 'OK';
+            else if (processResults.has('对象外')) result.process = '对象外';
+
+            if (qualityResults.has('NG')) result.quality = 'NG';
+            else if (qualityResults.has('OK')) result.quality = 'OK';
+            else if (qualityResults.has('对象外')) result.quality = '对象外';
+
+            result.remark = remarks.join('; ');
+
+            return result;
+        }
+
+        // ===== 计算综合判定 =====
+        function getOverallJudgment(confirmations) {
+            const dev = confirmations.dev || '';
+            const process = confirmations.process || '';
+            const quality = confirmations.quality || '';
+
+            if (dev === 'NG' || process === 'NG' || quality === 'NG') return 'NG';
+            else if (dev === 'OK' && process === 'OK' && quality === 'OK') return 'OK';
+            else if (dev === '' && process === '' && quality === '') return '未确认';
+            else return '对象外';
+        }
+
+        // ===== 保存行内确认 =====
+        function saveInlineConfirm(id, type, modelName) {
+            const select = document.getElementById(`${type}-${id}`);
+            const result = select.value;
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            const itemStages = getItemStages(item);
+            const stage = itemStages.includes(currentStage) ? currentStage : itemStages[0] || 'DR1';
+
+            const remarkInput = document.getElementById(`remark-${id}`);
+            const remark = remarkInput.value.trim();
+
+            if (!item.modelConfirmations) item.modelConfirmations = {};
+
+            if (modelName) {
+                // 只保存到指定机种
+                if (!item.modelConfirmations[modelName]) item.modelConfirmations[modelName] = {};
+                if (!item.modelConfirmations[modelName][stage]) item.modelConfirmations[modelName][stage] = {};
+                item.modelConfirmations[modelName][stage][type] = result;
+                item.modelConfirmations[modelName][stage].remark = remark;
+            } else {
+                // 保存到所有机种
+                models.forEach(model => {
+                    if (!item.modelConfirmations[model.name]) item.modelConfirmations[model.name] = {};
+                    if (!item.modelConfirmations[model.name][stage]) item.modelConfirmations[model.name][stage] = {};
+                    item.modelConfirmations[model.name][stage][type] = result;
+                    item.modelConfirmations[model.name][stage].remark = remark;
+                });
+            }
+
+            const stageConfirm = modelName ? 
+                getModelStageConfirmation(item, modelName, stage) : 
+                getStageConfirmationSummary(item, stage);
+
+            const row = document.querySelector(`tr:has(#dev-${id})`);
+            if (row) {
+                const judgmentCell = row.querySelector('td:nth-child(15)');
+                if (judgmentCell) {
+                    const judgment = getOverallJudgment(stageConfirm);
+                    judgmentCell.innerHTML = `<span class="badge ${judgment === 'OK' ? 'badge-ok' : judgment === 'NG' ? 'badge-ng' : 'badge-out'}">${judgment}</span>`;
+                }
+            }
+
+            // 不再显示“确认已保存”提示
+            updateDashboard();
+        }
+
+        // ===== 选择功能 =====
+        function toggleSelectAll() {
+            const checked = document.getElementById('select-all').checked;
+            const checkboxes = document.querySelectorAll('.item-select');
+            checkboxes.forEach(cb => {
+                cb.checked = checked;
+                const id = parseInt(cb.dataset.id);
+                if (checked) {
+                    if (!selectedItems.includes(id)) selectedItems.push(id);
+                } else {
+                    selectedItems = selectedItems.filter(i => i !== id);
+                }
+            });
+            updateBatchConfirmVisibility();
+        }
+
+        function toggleItemSelect(id) {
+            if (selectedItems.includes(id)) {
+                selectedItems = selectedItems.filter(i => i !== id);
+            } else {
+                selectedItems.push(id);
+            }
+            updateBatchConfirmVisibility();
+        }
+
+        function updateBatchConfirmVisibility() {
+            const batchConfirm = document.getElementById('batch-confirm');
+            if (selectedItems.length > 0) {
+                batchConfirm.style.display = 'block';
+                document.getElementById('selected-count').textContent = `已选中 ${selectedItems.length} 条`;
+            } else {
+                batchConfirm.style.display = 'none';
+            }
+        }
+
+        function clearSelection() {
+            selectedItems = [];
+            document.querySelectorAll('.item-select').forEach(cb => cb.checked = false);
+            document.getElementById('select-all').checked = false;
+            updateBatchConfirmVisibility();
+        }
+
+        // ===== 批量确认 =====
+        function batchConfirm() {
+            const confirmType = document.getElementById('batch-confirm-type').value;
+            const confirmResult = document.getElementById('batch-confirm-result').value;
+            const batchRemark = document.getElementById('batch-confirm-remark').value.trim();
+            const modelName = document.getElementById('search-model').value;
+
+            if (!confirmType || !confirmResult) {
+                showAlert('请选择确认类型和确认结果！', 'danger');
+                return;
+            }
+
+            if (!batchRemark) {
+                showAlert('请输入确认说明或原因！即使是选择对象外或OK也需要记入原因', 'danger');
+                return;
+            }
+
+            if (selectedItems.length === 0) {
+                showAlert('请先选择要确认的条目！', 'danger');
+                return;
+            }
+
+            let confirmCount = 0;
+            selectedItems.forEach(id => {
+                const item = items.find(i => i.id === id);
+                if (item) {
+                    const itemStages = getItemStages(item);
+                    const stage = itemStages.includes(currentStage) ? currentStage : itemStages[0] || 'DR1';
+
+                    if (!item.modelConfirmations) item.modelConfirmations = {};
+
+                    if (modelName) {
+                        if (!item.modelConfirmations[modelName]) item.modelConfirmations[modelName] = {};
+                        if (!item.modelConfirmations[modelName][stage]) item.modelConfirmations[modelName][stage] = {};
+                        item.modelConfirmations[modelName][stage][confirmType] = confirmResult;
+                        item.modelConfirmations[modelName][stage].remark = batchRemark;
+                    } else {
+                        models.forEach(model => {
+                            if (!item.modelConfirmations[model.name]) item.modelConfirmations[model.name] = {};
+                            if (!item.modelConfirmations[model.name][stage]) item.modelConfirmations[model.name][stage] = {};
+                            item.modelConfirmations[model.name][stage][confirmType] = confirmResult;
+                            item.modelConfirmations[model.name][stage].remark = batchRemark;
+                        });
+                    }
+                    confirmCount++;
+                }
+            });
+
+            if (confirmCount > 0) {
+                showAlert(`成功批量确认 ${confirmCount} 条记录！`, 'success');
+            } else {
+                showAlert('没有条目被确认', 'warning');
+            }
+
+            clearSelection();
+            document.getElementById('batch-confirm-remark').value = '';
+            document.getElementById('batch-confirm-type').value = '';
+            document.getElementById('batch-confirm-result').value = '';
+            searchItems();
+            updateDashboard();
+        }
+
+        // ===== 编辑模态框 =====
+        function openEditModal(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('edit-id').value = item.id;
+            document.getElementById('edit-department').value = item.department;
+            document.getElementById('edit-phenomenon').value = item.phenomenon || '';
+            document.getElementById('edit-root-cause').value = item.rootCause || '';
+            document.getElementById('edit-countermeasure').value = item.countermeasure || '';
+            document.getElementById('edit-product').value = item.product || '';
+            document.getElementById('edit-stages').value = item.stages || '';
+
+            editLoadCategories();
+            setTimeout(() => {
+                document.getElementById('edit-category').value = item.category || '';
+            }, 100);
+
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function saveEdit() {
+            const id = parseInt(document.getElementById('edit-id').value);
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            item.department = document.getElementById('edit-department').value;
+            item.category = document.getElementById('edit-category').value;
+            item.phenomenon = document.getElementById('edit-phenomenon').value;
+            item.rootCause = document.getElementById('edit-root-cause').value;
+            item.countermeasure = document.getElementById('edit-countermeasure').value;
+            item.product = document.getElementById('edit-product').value;
+            item.stages = document.getElementById('edit-stages').value;
+
+            closeModal('editModal');
+            showAlert('更新成功！', 'success');
+            searchItems();
+            updateDashboard();
+        }
+
+        function deleteItem(id) {
+            if (!confirm('确定要删除这条记录吗？')) return;
+            const index = items.findIndex(i => i.id === id);
+            if (index !== -1) {
+                items.splice(index, 1);
+                selectedItems = selectedItems.filter(i => i !== id);
+                showAlert('删除成功！', 'success');
+                searchItems();
+                updateDashboard();
+            }
+        }
+
+        // ===== 机种管理 =====
+        function showAddModelModal() {
+            document.getElementById('new-model-name').value = '';
+            document.getElementById('new-model-remark').value = '';
+            document.getElementById('addModelModal').classList.add('show');
+        }
+
+        function saveModel() {
+            const name = document.getElementById('new-model-name').value.trim();
+            const remark = document.getElementById('new-model-remark').value.trim();
+
+            if (!name) {
+                showAlert('请输入机种名！', 'danger');
+                return;
+            }
+
+            if (models.find(m => m.name === name)) {
+                showAlert('机种名已存在！', 'danger');
+                return;
+            }
+
+            models.push({
+                id: nextModelId++,
+                name: name,
+                remark: remark
+            });
+
+            items.forEach(item => {
+                if (!item.modelConfirmations) item.modelConfirmations = {};
+                if (!item.modelConfirmations[name]) item.modelConfirmations[name] = {};
+            });
+
+            closeModal('addModelModal');
+            renderModels();
+            updateDownloadModelSelect();
+            updateSearchModelSelect();
+            updateSummaryModelSelect();
+            showAlert('机种名添加成功！', 'success');
+        }
+
+        function renderModels() {
+            const container = document.getElementById('model-list');
+            if (models.length === 0) {
+                container.innerHTML = '<p style="color: #999; text-align: center; padding: 20px;">暂无机种名数据，请点击"新增机种"按钮添加</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            models.forEach(model => {
+                const confirmedCount = items.filter(item => {
+                    const modelConfs = item.modelConfirmations || {};
+                    const modelConf = modelConfs[model.name] || {};
+                    return Object.values(modelConf).some(stageConf => {
+                        return stageConf.dev || stageConf.process || stageConf.quality;
+                    });
+                }).length;
+
+                const div = document.createElement('div');
+                div.className = 'model-item';
+                div.innerHTML = `
+                    <div>
+                        <div class="model-name">${model.name}</div>
+                        <div class="model-count">已确认条目: ${confirmedCount} | ${model.remark || ''}</div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteModel(${model.id})">删除</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function deleteModel(id) {
+            if (!confirm('确定要删除这个机种名吗？')) return;
+            const index = models.findIndex(m => m.id === id);
+            if (index !== -1) {
+                const delName = models[index].name;
+                items.forEach(item => {
+                    if (item.modelConfirmations && item.modelConfirmations[delName]) {
+                        delete item.modelConfirmations[delName];
+                    }
+                });
+                models.splice(index, 1);
+                renderModels();
+                updateDownloadModelSelect();
+                updateSearchModelSelect();
+                updateSummaryModelSelect();
+                showAlert('删除成功！', 'success');
+            }
+        }
+
+        // ===== 更新仪表盘 =====
+        function updateDashboard() {
+            const selectedModel = document.getElementById('summary-model-select').value;
+
+            // 计算各部门条目数（系统概览）
+            const deptCounts = {};
+            const deptNames = ['硬件', '结构', '软件', '测试', '工艺'];
+            deptNames.forEach(dept => {
+                deptCounts[dept] = items.filter(item => item.department === dept).length;
+            });
+
+            // 计算总确认记录数
+            let totalConfirms = 0;
+            items.forEach(item => {
+                const modelConfs = item.modelConfirmations || {};
+                Object.values(modelConfs).forEach(modelConf => {
+                    Object.values(modelConf).forEach(stageConf => {
+                        if (stageConf.dev || stageConf.process || stageConf.quality) totalConfirms++;
+                    });
+                });
+            });
+
+            document.getElementById('total-count').textContent = items.length;
+            document.getElementById('total-confirms').textContent = totalConfirms;
+
+            // 更新系统概览卡片
+            const statsGrid = document.getElementById('stats-grid');
+            statsGrid.innerHTML = '';
+            deptNames.forEach(dept => {
+                const div = document.createElement('div');
+                div.className = 'stat-card';
+                div.innerHTML = `
+                    <div class="number">${deptCounts[dept]}</div>
+                    <div class="label">${dept}设计 - 已登录条目</div>
+                `;
+                statsGrid.appendChild(div);
+            });
+
+            // 汇总概况根据选择的机种显示最新汇总情况
+            const deptSummary = {};
+            deptNames.forEach(dept => {
+                deptSummary[dept] = { ng: 0, ok: 0, out: 0, unconfirmed: 0 };
+            });
+
+            items.forEach(item => {
+                if (deptSummary[item.department]) {
+                    const modelConfs = item.modelConfirmations || {};
+                    let hasNg = false, hasOk = false, hasOut = false;
+
+                    // 遍历所有机种的确认记录（或仅指定机种）
+                    const modelsToCheck = selectedModel ? [selectedModel] : Object.keys(modelConfs);
+                    modelsToCheck.forEach(modelName => {
+                        const modelConf = modelConfs[modelName] || {};
+                        Object.values(modelConf).forEach(stageConf => {
+                            if (stageConf.dev === 'NG' || stageConf.process === 'NG' || stageConf.quality === 'NG') hasNg = true;
+                            if (stageConf.dev === 'OK' || stageConf.process === 'OK' || stageConf.quality === 'OK') hasOk = true;
+                            if (stageConf.dev === '对象外' || stageConf.process === '对象外' || stageConf.quality === '对象外') hasOut = true;
+                        });
+                    });
+
+                    if (hasNg) deptSummary[item.department].ng++;
+                    else if (hasOk) deptSummary[item.department].ok++;
+                    else if (hasOut) deptSummary[item.department].out++;
+                    else deptSummary[item.department].unconfirmed++;
+                }
+            });
+
+            // 更新汇总表
+            const summaryBody = document.getElementById('summary-body');
+            summaryBody.innerHTML = '';
+
+            const deptStages = {
+                '硬件': 'DR1→DR2→DR3→DR4→DR5',
+                '结构': 'DR1→DR2→DR3→DR4→DR5',
+                '软件': 'DR1→DR2→DR3→DR4→DR5',
+                '测试': 'DR2→DR3→DR4→DR5',
+                '工艺': 'DR2→DR3→DR4→DR5'
+            };
+
+            let totalNg = 0, totalOk = 0, totalOut = 0, totalUnconfirmed = 0;
+
+            deptNames.forEach(dept => {
+                const stats = deptSummary[dept];
+                totalNg += stats.ng;
+                totalOk += stats.ok;
+                totalOut += stats.out;
+                totalUnconfirmed += stats.unconfirmed;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${dept}设计</td>
+                    <td style="color: #dc3545; font-weight: bold;">${stats.ng}</td>
+                    <td style="color: #28a745; font-weight: bold;">${stats.ok}</td>
+                    <td style="color: #6c757d;">${stats.out}</td>
+                    <td style="color: #ffc107;">${stats.unconfirmed}</td>
+                    <td>${deptStages[dept]}</td>
+                `;
+                summaryBody.appendChild(row);
+            });
+
+            const totalRow = document.createElement('tr');
+            totalRow.style.background = '#e9ecef';
+            totalRow.style.fontWeight = 'bold';
+            totalRow.innerHTML = `
+                <td>合计</td>
+                <td style="color: #dc3545;">${totalNg}</td>
+                <td style="color: #28a745;">${totalOk}</td>
+                <td style="color: #6c757d;">${totalOut}</td>
+                <td style="color: #ffc107;">${totalUnconfirmed}</td>
+                <td></td>
+            `;
+            summaryBody.appendChild(totalRow);
+
+            // 更新机种概览
+            const modelOverview = document.getElementById('model-overview');
+            if (models.length === 0) {
+                modelOverview.innerHTML = '<p style="color: #999; text-align: center; padding: 20px;">暂无机种名数据，请先通过机种管理添加</p>';
+            } else {
+                modelOverview.innerHTML = '';
+                models.slice(0, 6).forEach(model => {
+                    const confirmedCount = items.filter(item => {
+                        const modelConfs = item.modelConfirmations || {};
+                        const modelConf = modelConfs[model.name] || {};
+                        return Object.values(modelConf).some(stageConf => {
+                            return stageConf.dev || stageConf.process || stageConf.quality;
+                        });
+                    }).length;
+
+                    const div = document.createElement('div');
+                    div.className = 'model-item';
+                    div.innerHTML = `
+                        <div>
+                            <div class="model-name">${model.name}</div>
+                            <div class="model-count">已确认条目: ${confirmedCount}</div>
+                        </div>
+                    `;
+                    modelOverview.appendChild(div);
+                });
+
+                if (models.length > 6) {
+                    const more = document.createElement('div');
+                    more.className = 'model-item';
+                    more.innerHTML = `<div><div class="model-name">...</div><div class="model-count">还有 ${models.length - 6} 个机种</div></div>`;
+                    modelOverview.appendChild(more);
+                }
+            }
+        }
+
+        // ===== 下载Excel（按机种导出，包含所有阶段确认结果和汇总概况） =====
+        function downloadExcel() {
+            const selectedModel = document.getElementById('download-model').value;
+            const selectedDepts = [];
+            document.querySelectorAll('#download-departments input[type="checkbox"]:checked').forEach(cb => {
+                selectedDepts.push(cb.value);
+            });
+
+            if (selectedDepts.length === 0) {
+                showAlert('请至少选择一个部门！', 'danger');
+                return;
+            }
+
+            let exportData = items.filter(item => selectedDepts.includes(item.department));
+
+            if (exportData.length === 0) {
+                showAlert('所选条件没有数据！', 'danger');
+                return;
+            }
+
+            // 构建Excel数据
+            const wsData = [];
+            const header = ['序号', '机种名', '部门', '问题分类', '问题现象', '根本原因', '对策', '适用产品', '责任阶段'];
+
+            // 添加所有阶段的确认列
+            const allStages = ['DR1', 'DR2', 'DR3', 'DR4', 'DR5'];
+            allStages.forEach(stage => {
+                header.push(`${stage}-检查确认对策或原因说明`);
+                header.push(`${stage}-研发确认`);
+                header.push(`${stage}-工艺确认`);
+                header.push(`${stage}-质量确认`);
+                header.push(`${stage}-综合判定`);
+            });
+
+            // 添加汇总概况列
+            header.push('各阶段汇总概况');
+
+            wsData.push(header);
+
+            // 确定要导出的机种列表
+            let exportModels = [];
+            if (selectedModel) {
+                exportModels = [selectedModel];
+            } else {
+                exportModels = models.map(m => m.name);
+            }
+
+            if (exportModels.length === 0) {
+                showAlert('没有机种数据，请先添加机种！', 'danger');
+                return;
+            }
+
+            exportData.forEach((item, index) => {
+                const modelConfs = item.modelConfirmations || {};
+
+                exportModels.forEach(modelName => {
+                    const row = [
+                        index + 1,
+                        modelName,
+                        item.department,
+                        item.category,
+                        item.phenomenon || '',
+                        item.rootCause || '',
+                        item.countermeasure || '',
+                        item.product || '',
+                        item.stages || ''
+                    ];
+
+                    // 添加各阶段确认结果
+                    allStages.forEach(stage => {
+                        const modelConf = modelConfs[modelName] || {};
+                        const stageConf = modelConf[stage] || {};
+                        const dev = stageConf.dev || '';
+                        const process = stageConf.process || '';
+                        const quality = stageConf.quality || '';
+                        const judgment = getOverallJudgment(stageConf);
+                        const remark = stageConf.remark || '';
+                        row.push(remark, dev, process, quality, judgment);
+                    });
+
+                    // 生成汇总概况
+                    let summary = '';
+                    allStages.forEach(stage => {
+                        const modelConf = modelConfs[modelName] || {};
+                        const stageConf = modelConf[stage] || {};
+                        const dev = stageConf.dev || '';
+                        const process = stageConf.process || '';
+                        const quality = stageConf.quality || '';
+                        const judgment = getOverallJudgment(stageConf);
+                        if (judgment !== '未确认') {
+                            summary += `${stage}:${judgment} `;
+                        }
+                    });
+                    if (summary === '') summary = '未确认';
+                    row.push(summary.trim());
+
+                    wsData.push(row);
+                });
+            });
+
+            // 添加汇总概况行
+            wsData.push([]);
+            wsData.push(['汇总概况（按阶段）']);
+            wsData.push(['阶段', 'NG条目数', 'OK条目数', '对象外条目数', '未确认条目数']);
+
+            const allStagesForSummary = ['DR1', 'DR2', 'DR3', 'DR4', 'DR5'];
+            allStagesForSummary.forEach(stage => {
+                let ng = 0, ok = 0, out = 0, unconfirmed = 0;
+                exportData.forEach(item => {
+                    const modelConfs = item.modelConfirmations || {};
+                    let hasNg = false, hasOk = false, hasOut = false, hasUnconfirmed = true;
+
+                    const modelsToCheck = selectedModel ? [selectedModel] : Object.keys(modelConfs);
+                    modelsToCheck.forEach(modelName => {
+                        const modelConf = modelConfs[modelName] || {};
+                        const stageConf = modelConf[stage] || {};
+                        if (stageConf.dev === 'NG' || stageConf.process === 'NG' || stageConf.quality === 'NG') hasNg = true;
+                        if (stageConf.dev === 'OK' || stageConf.process === 'OK' || stageConf.quality === 'OK') hasOk = true;
+                        if (stageConf.dev === '对象外' || stageConf.process === '对象外' || stageConf.quality === '对象外') hasOut = true;
+                        if (stageConf.dev || stageConf.process || stageConf.quality) hasUnconfirmed = false;
+                    });
+
+                    if (hasNg) ng++;
+                    else if (hasOk) ok++;
+                    else if (hasOut) out++;
+                    else unconfirmed++;
+                });
+                wsData.push([stage, ng, ok, out, unconfirmed]);
+            });
+
+            // 添加机种汇总
+            wsData.push([]);
+            wsData.push(['汇总概况（按机种）']);
+            wsData.push(['机种名', 'NG条目数', 'OK条目数', '对象外条目数', '未确认条目数']);
+
+            exportModels.forEach(modelName => {
+                let ng = 0, ok = 0, out = 0, unconfirmed = 0;
+                exportData.forEach(item => {
+                    const modelConfs = item.modelConfirmations || {};
+                    const modelConf = modelConfs[modelName] || {};
+                    let hasNg = false, hasOk = false, hasOut = false, hasUnconfirmed = true;
+
+                    Object.values(modelConf).forEach(stageConf => {
+                        if (stageConf.dev === 'NG' || stageConf.process === 'NG' || stageConf.quality === 'NG') hasNg = true;
+                        if (stageConf.dev === 'OK' || stageConf.process === 'OK' || stageConf.quality === 'OK') hasOk = true;
+                        if (stageConf.dev === '对象外' || stageConf.process === '对象外' || stageConf.quality === '对象外') hasOut = true;
+                        if (stageConf.dev || stageConf.process || stageConf.quality) hasUnconfirmed = false;
+                    });
+
+                    if (hasNg) ng++;
+                    else if (hasOk) ok++;
+                    else if (hasOut) out++;
+                    else unconfirmed++;
+                });
+                wsData.push([modelName, ng, ok, out, unconfirmed]);
+            });
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+            // 设置列宽
+            ws['!cols'] = [
+                { wch: 8 },  // 序号
+                { wch: 15 }, // 机种名
+                { wch: 10 }, // 部门
+                { wch: 12 }, // 问题分类
+                { wch: 30 }, // 问题现象
+                { wch: 30 }, // 根本原因
+                { wch: 30 }, // 对策
+                { wch: 15 }, // 适用产品
+                { wch: 15 }, // 责任阶段
+                { wch: 20 }, // DR1-确认说明
+                { wch: 10 }, // DR1-研发确认
+                { wch: 10 }, // DR1-工艺确认
+                { wch: 10 }, // DR1-质量确认
+                { wch: 10 }, // DR1-综合判定
+                { wch: 20 }, // DR2-确认说明
+                { wch: 10 }, // DR2-研发确认
+                { wch: 10 }, // DR2-工艺确认
+                { wch: 10 }, // DR2-质量确认
+                { wch: 10 }, // DR2-综合判定
+                { wch: 20 }, // DR3-确认说明
+                { wch: 10 }, // DR3-研发确认
+                { wch: 10 }, // DR3-工艺确认
+                { wch: 10 }, // DR3-质量确认
+                { wch: 10 }, // DR3-综合判定
+                { wch: 20 }, // DR4-确认说明
+                { wch: 10 }, // DR4-研发确认
+                { wch: 10 }, // DR4-工艺确认
+                { wch: 10 }, // DR4-质量确认
+                { wch: 10 }, // DR4-综合判定
+                { wch: 20 }, // DR5-确认说明
+                { wch: 10 }, // DR5-研发确认
+                { wch: 10 }, // DR5-工艺确认
+                { wch: 10 }, // DR5-质量确认
+                { wch: 10 }, // DR5-综合判定
+                { wch: 40 }  // 各阶段汇总概况
+            ];
+
+            XLSX.utils.book_append_sheet(wb, ws, '确认结果');
+
+            const fileName = selectedModel ? `再发防止确认结果_${selectedModel}_${new Date().toISOString().slice(0, 10)}.xlsx` : `再发防止确认结果_${new Date().toISOString().slice(0, 10)}.xlsx`;
+            XLSX.writeFile(wb, fileName);
+
+            showAlert('下载成功！', 'success');
+        }
+
+        // ===== 显示消息 =====
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type} show`;
+            setTimeout(() => alert.classList.remove('show'), 3000);
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>
